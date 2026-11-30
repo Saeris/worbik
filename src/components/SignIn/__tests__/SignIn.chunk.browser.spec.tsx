@@ -7,12 +7,12 @@ import { network } from "#test/network";
 import { navigation } from "#utils/navigation";
 import { SignIn } from "../SignIn";
 
-describe(`signIn, on a page that's out of date`, () => {
-  const press = async (): Promise<void> => {
-    await render(<SignIn />);
-    await page.getByRole(`button`, { name: `Sign in with Bluesky` }).click();
-  };
+const press = async (): Promise<void> => {
+  await render(<SignIn />);
+  await page.getByRole(`button`, { name: `Sign in with Bluesky` }).click();
+};
 
+describe(`signIn, on a page that's out of date`, () => {
   beforeEach(() => {
     // What a page sees once a deployment has replaced the file that it would have fetched, which fails for real
     network.use(

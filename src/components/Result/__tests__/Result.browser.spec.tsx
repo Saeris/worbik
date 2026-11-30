@@ -14,6 +14,10 @@ const ranking: Ranking = {
   you: { ...alices, place: 1 }
 };
 
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
 describe(`result`, () => {
   const retry = vi.fn<() => void>();
   const onSignIn = vi.fn<() => void>();
@@ -39,10 +43,6 @@ describe(`result`, () => {
         {...props}
       />
     );
-  };
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
   };
 
   beforeEach(() => {

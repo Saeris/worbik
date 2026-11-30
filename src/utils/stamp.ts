@@ -89,6 +89,15 @@ export const getStamp = (challenge: string, width: number): Stamp => {
   };
 };
 
+/** Encodes a linear sRGB channel as a channel from 0 to 255 */
+const channel = (linear: number): number => {
+  const encoded =
+    linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055;
+
+  // A color that sRGB can't show is brought to the nearest one that it can
+  return Math.round(Math.min(1, Math.max(0, encoded)) * 255);
+};
+
 /** Converts an OKLCH color to sRGB, with each channel from 0 to 255 */
 const toRGB = (lightness: number, chroma: number, hue: number): RGB => {
   const angle = (hue * Math.PI) / 180;
@@ -97,15 +106,6 @@ const toRGB = (lightness: number, chroma: number, hue: number): RGB => {
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const channel = (linear: number): number => {
-    const encoded =
-      linear <= 0.0031308
-        ? 12.92 * linear
-        : 1.055 * linear ** (1 / 2.4) - 0.055;
-
-    // A color that sRGB can't show is brought to the nearest one that it can
-    return Math.round(Math.min(1, Math.max(0, encoded)) * 255);
-  };
 
   return [
     channel(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),

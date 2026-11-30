@@ -50,6 +50,12 @@ describe(`getStamp`, () => {
   });
 });
 
+// The hues of sRGB's own red, green and blue, each of which should come out strongest in its own channel
+const strongest = (hue: number): number => {
+  const color = getStampColors(hue)[2];
+  return color.indexOf(Math.max(...color));
+};
+
 describe(`getStampColors`, () => {
   it(`has a color for every shade, and one more for the edge of the darkest`, () => {
     expect(getStampColors(200)).toHaveLength(SHADES + 1);
@@ -80,12 +86,6 @@ describe(`getStampColors`, () => {
   });
 
   it(`leans towards the hue that it's given`, () => {
-    // The hues of sRGB's own red, green and blue, each of which should come out strongest in its own channel
-    const strongest = (hue: number): number => {
-      const color = getStampColors(hue)[2];
-      return color.indexOf(Math.max(...color));
-    };
-
     expect(strongest(29)).toBe(0);
     expect(strongest(142)).toBe(1);
     expect(strongest(264)).toBe(2);

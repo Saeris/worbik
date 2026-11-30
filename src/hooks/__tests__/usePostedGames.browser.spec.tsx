@@ -26,6 +26,9 @@ const solved = {
 const savedSolve = (moves: number): string =>
   `3|bcaefd,${`bcaefd,`.repeat(moves - 1)}abcdef|ABCDEF`;
 
+const shown = (): string | null | undefined =>
+  document.querySelector(`p`)?.textContent;
+
 describe(`usePostedGames`, () => {
   const resume = vi.fn<(saved: string | null) => void>();
   /** Every request for a list of what was posted, and for the games themselves */
@@ -56,9 +59,6 @@ describe(`usePostedGames`, () => {
       })
     );
   };
-
-  const shown = (): string | null | undefined =>
-    document.querySelector(`p`)?.textContent;
 
   beforeEach(() => {
     lists = 0;

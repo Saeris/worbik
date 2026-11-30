@@ -34,6 +34,18 @@ const serve = (rankings: Record<string, object | Promise<object>>): void => {
   );
 };
 
+const press = async (name: string): Promise<void> => {
+  await page.getByRole(`button`, { name }).click();
+};
+
+const pick = async (size: string): Promise<void> => {
+  await page.getByLabelText(`Board size`).selectOptions(size);
+};
+
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
 describe(`leaderboard`, () => {
   const onSignIn = vi.fn<() => void>();
 
@@ -41,18 +53,6 @@ describe(`leaderboard`, () => {
     await render(
       <Leaderboard puzzleID={puzzle} width={5} height={5} onSignIn={onSignIn} />
     );
-  };
-
-  const press = async (name: string): Promise<void> => {
-    await page.getByRole(`button`, { name }).click();
-  };
-
-  const pick = async (size: string): Promise<void> => {
-    await page.getByLabelText(`Board size`).selectOptions(size);
-  };
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
   };
 
   it(`lists who solved the puzzle`, async () => {

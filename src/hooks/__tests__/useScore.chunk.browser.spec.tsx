@@ -17,12 +17,12 @@ const Solved: React.FC = () => {
   return null;
 };
 
-describe(`useScore, on a page that's out of date`, () => {
-  const solve = async (): Promise<void> => {
-    await render(<Solved />);
-    await expect.poll(() => score.status).toBe(`failed`);
-  };
+const solve = async (): Promise<void> => {
+  await render(<Solved />);
+  await expect.poll(() => score.status).toBe(`failed`);
+};
 
+describe(`useScore, on a page that's out of date`, () => {
   beforeEach(() => {
     vi.spyOn(console, `error`).mockImplementation(() => {});
     // What a page sees once a deployment has replaced the file that it would have fetched, which fails for real

@@ -15,6 +15,10 @@ const alice = { did: `did:plc:alice`, handle: `alice.test` } as const;
 const puzzle = `12-31-2099_5x5`;
 const key = getGameKey(puzzle, alice.did);
 
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
 describe(`deleteAccount`, () => {
   const onSignIn = vi.fn<() => void>();
   const field = page.getByRole(`textbox`);
@@ -23,10 +27,6 @@ describe(`deleteAccount`, () => {
   let deletions: (string | null)[];
   /** Whether the player's server has been told that they've signed out */
   let signedOut: boolean;
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
-  };
 
   const remove = async (): Promise<void> => {
     await field.fill(alice.handle);

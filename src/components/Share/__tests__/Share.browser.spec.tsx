@@ -17,6 +17,16 @@ const offerSharing = (share: (data: ShareData) => Promise<void>): void => {
   });
 };
 
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
+const card = (): URLSearchParams =>
+  new URL(
+    document.querySelector(`img`)?.getAttribute(`src`) ?? ``,
+    location.origin
+  ).searchParams;
+
 describe(`share`, () => {
   const sheet = page.getByRole(`dialog`);
   const sharing = page.getByRole(`button`, { name: `Share…` });
@@ -27,16 +37,6 @@ describe(`share`, () => {
     await expect.element(sheet).toBeVisible();
     await comesToRest(sheet);
   };
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
-  };
-
-  const card = (): URLSearchParams =>
-    new URL(
-      document.querySelector(`img`)?.getAttribute(`src`) ?? ``,
-      location.origin
-    ).searchParams;
 
   it(`links to the puzzle alone for a score that isn't posted`, async () => {
     await open();

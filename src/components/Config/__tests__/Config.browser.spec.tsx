@@ -18,22 +18,22 @@ import { Config } from "../Config";
 
 const alice = { did: `did:plc:alice`, handle: `alice.test` } as const;
 
+const scheme = (value: string): HTMLInputElement | null =>
+  document.querySelector(`input[value="${value}"]`);
+
+const pick = async (name: string): Promise<void> => {
+  await page.getByRole(`radio`, { name }).click({ force: true });
+};
+
+const press = async (name: string): Promise<void> => {
+  await page.getByRole(`button`, { name }).click();
+};
+
 describe(`config`, () => {
   const onDelete = vi.fn<() => void>();
 
   const open = async (): Promise<void> => {
     await render(<Config onDelete={onDelete} />);
-  };
-
-  const scheme = (value: string): HTMLInputElement | null =>
-    document.querySelector(`input[value="${value}"]`);
-
-  const pick = async (name: string): Promise<void> => {
-    await page.getByRole(`radio`, { name }).click({ force: true });
-  };
-
-  const press = async (name: string): Promise<void> => {
-    await page.getByRole(`button`, { name }).click();
   };
 
   afterEach(() => {

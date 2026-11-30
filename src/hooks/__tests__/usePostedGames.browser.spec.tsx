@@ -6,14 +6,16 @@ import { neverHappens } from "#test/game";
 import { PDS } from "#test/handlers";
 import { network } from "#test/network";
 import { signInAs } from "#test/session";
+import { getPuzzleID } from "#utils/getPuzzleID";
 import { getProgress } from "#utils/progress";
 import { GET_SOLVES, OAUTH_SCOPE } from "#utils/service";
 import { getGameKey, recordSolve } from "#utils/solves";
 import { usePostedGames } from "../usePostedGames";
 
-const day = `11-06-2026`;
-const puzzle = `${day}_5x5`;
-const other = `${day}_6x5`;
+/** Today's puzzles. A device drops what it holds of a puzzle two days after its day, so a fixed date would go stale. */
+const puzzle = getPuzzleID();
+const other = getPuzzleID({ width: 6, height: 5 });
+const [day] = puzzle.split(`_`);
 const alice = { did: `did:plc:alice`, handle: `alice.test` } as const;
 const solved = {
   puzzle,

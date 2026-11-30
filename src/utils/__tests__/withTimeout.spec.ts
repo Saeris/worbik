@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from "vite-plus/test";
 import { REQUEST_TIMEOUT, withTimeout } from "../withTimeout";
 
 describe(`withTimeout`, () => {

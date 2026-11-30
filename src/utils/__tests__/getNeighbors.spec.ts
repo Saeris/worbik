@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getNeighbors } from "../getNeighbors";
 
 const ranking = [`a`, `b`, `c`, `d`, `e`, `f`];

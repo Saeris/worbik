@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { formatCountdown, getProgress, toSavedGame } from "../progress";
 
 describe(`getProgress`, () => {

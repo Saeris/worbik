@@ -130,8 +130,9 @@ const message = v.object({ message: v.string() });
  * it, and in the words of whatever turned it away.
  */
 const explain = (cause: unknown): Outcome => {
-  if (cause instanceof SignedOutError)
+  if (cause instanceof SignedOutError) {
     return { status: `expired`, detail: null };
+  }
 
   if (cause instanceof FetchError) {
     const said = v.safeParse(message, cause.data);

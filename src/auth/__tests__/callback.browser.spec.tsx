@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { body } from "#test/game";

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { getPlayer, setPlayer } from "#auth/player";
@@ -107,7 +108,7 @@ describe(`usePostedGames`, () => {
         getProgress(localStorage.getItem(getGameKey(other, alice.did)))
       )
       .toStrictEqual({ moves: 7, solved: true });
-    expect(resume).toHaveBeenCalledTimes(1);
+    expect(resume).toHaveBeenCalledOnce();
   });
 
   it(`never posts a solve that came from another device`, async () => {

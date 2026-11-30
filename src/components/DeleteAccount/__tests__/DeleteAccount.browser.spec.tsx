@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
@@ -148,7 +149,7 @@ describe(`deleteAccount`, () => {
 
     await page.getByRole(`button`, { name: `Sign in again` }).click();
 
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(onSignIn).toHaveBeenCalledOnce();
   });
 
   it(`says so when their server won't vouch for them`, async () => {

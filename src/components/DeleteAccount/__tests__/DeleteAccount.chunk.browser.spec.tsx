@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
@@ -46,7 +47,7 @@ describe(`deleteAccount, on a page that's out of date`, () => {
 
     await page.getByRole(`button`, { name: `Reload` }).click();
 
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledOnce();
   });
 
   it(`deletes nothing and keeps the player`, async () => {

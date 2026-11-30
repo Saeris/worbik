@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { readFileSync } from "node:fs";
 import Color from "colorjs.io";
 import { deficiencies, type ColorMatrix } from "../vision";

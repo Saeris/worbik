@@ -1,3 +1,4 @@
+import { describe, expect, it, vi } from "vite-plus/test";
 import { delay, http, HttpResponse } from "msw";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
@@ -207,7 +208,7 @@ describe(`leaderboard`, () => {
     await open();
     await press(`Sign in to post scores`);
 
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(onSignIn).toHaveBeenCalledOnce();
   });
 
   it(`doesn't offer it to someone who has`, async () => {

@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { stopAnswering } from "#test/game";
 import { carol, PDS } from "#test/handlers";
@@ -263,7 +264,7 @@ describe(`signing in`, () => {
       await signInAs(alice);
       await signOut(alice.did);
 
-      expect(told).toHaveBeenCalledTimes(1);
+      expect(told).toHaveBeenCalledOnce();
       await expect(getProof(alice.did, SUBMIT_SCORE)).rejects.toThrow(
         SignedOutError
       );

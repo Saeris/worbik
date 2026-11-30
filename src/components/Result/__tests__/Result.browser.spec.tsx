@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -63,7 +64,7 @@ describe(`result`, () => {
 
     await tryAgain.click();
 
-    expect(retry).toHaveBeenCalledTimes(1);
+    expect(retry).toHaveBeenCalledOnce();
   });
 
   it(`keeps the score on a shared link when the leaderboard couldn't be loaded`, async () => {
@@ -126,7 +127,7 @@ describe(`result`, () => {
 
     await page.getByRole(`button`, { name: `Sign in again` }).click();
 
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(onSignIn).toHaveBeenCalledOnce();
   });
 
   it(`says nothing of the leaderboard before a score is posted`, async () => {

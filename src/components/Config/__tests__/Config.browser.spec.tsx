@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi
+} from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
@@ -84,8 +92,9 @@ describe(`config`, () => {
     });
 
     it(`tells the phone's status bar, which is outside of the page`, async () => {
-      const meta = document.head.appendChild(document.createElement(`meta`));
+      const meta = document.createElement(`meta`);
 
+      document.head.append(meta);
       meta.name = `theme-color`;
       document.body.style.backgroundColor = `rgb(1, 2, 3)`;
       onTestFinished(() => {
@@ -161,7 +170,7 @@ describe(`config`, () => {
       await open();
       await press(`Delete my Worbik data`);
 
-      expect(onDelete).toHaveBeenCalledTimes(1);
+      expect(onDelete).toHaveBeenCalledOnce();
       expect(getPlayer()).toStrictEqual(alice);
     });
   });

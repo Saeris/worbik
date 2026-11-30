@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import "#theme/theme.css";
 import "#theme/global.css";
 import { http, HttpResponse } from "msw";

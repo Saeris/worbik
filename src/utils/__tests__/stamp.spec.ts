@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getStamp, getStampColors, SHADES } from "../stamp";
 
 const challenge = `ajoouubidmrdoypkpiaavomcl`;

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -45,7 +46,7 @@ describe(`useScore, on a page that's out of date`, () => {
     await solve();
     score.retry();
 
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledOnce();
   });
 
   it(`doesn't load the page again without a connection`, async () => {

@@ -39,10 +39,10 @@ export const SHADES = SHADES_OKLCH.length - 1;
 
 /** Reduces text to a number, such that any change to the text gives an unrelated one (FNV-1a) */
 const hash = (text: string): number => {
-  let result = 0x811c9dc5;
+  let result = 0x81_1c_9d_c5;
 
   for (let index = 0; index < text.length; index++) {
-    result = Math.imul(result ^ text.charCodeAt(index), 0x01000193);
+    result = Math.imul(result ^ text.charCodeAt(index), 0x01_00_01_93);
   }
 
   return result >>> 0;
@@ -53,7 +53,7 @@ const sequence = (seed: number): (() => number) => {
   let state = seed;
 
   return () => {
-    state = (state + 0x6d2b79f5) | 0;
+    state = (state + 0x6d_2b_79_f5) | 0;
     let next = Math.imul(state ^ (state >>> 15), 1 | state);
     next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next;
     return (next ^ (next >>> 14)) >>> 0;

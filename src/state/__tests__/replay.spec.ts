@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import type { Size } from "../../utils/sizes";
 import { Grid } from "../Grid";
 import { PuzzleState } from "../PuzzleState";

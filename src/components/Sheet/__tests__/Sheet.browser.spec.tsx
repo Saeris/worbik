@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { DialogProvider } from "@ariakit/react";
 import { render } from "vitest-browser-react";
 import { page } from "vite-plus/test/browser";

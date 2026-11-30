@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { inflateSync } from "node:zlib";
 import { CARD_HEIGHT, CARD_WIDTH, drawCard, renderCard } from "../card";
 import { deflate } from "../deflate";

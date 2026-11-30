@@ -78,7 +78,7 @@ export class PuzzleState {
 
   constructor(init: PuzzleStateInit) {
     if (!Array.isArray(init)) {
-      throw new Error(`Init value is not an array!`);
+      throw new TypeError(`Init value is not an array!`);
     }
 
     const [perRow, chars, target = 0] = init;

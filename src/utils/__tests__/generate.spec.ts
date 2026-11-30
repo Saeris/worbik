@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { default as wordlist } from "../../words.json";
 import { generate } from "../generate";
 import { range } from "../range";

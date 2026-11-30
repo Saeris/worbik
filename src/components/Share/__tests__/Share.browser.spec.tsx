@@ -1,3 +1,4 @@
+import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
 import { body, comesToRest } from "#test/game";
@@ -170,7 +171,7 @@ describe(`share`, () => {
       await open({ onSignIn });
       await page.getByRole(`button`, { name: `Post my score` }).click();
 
-      expect(onSignIn).toHaveBeenCalledTimes(1);
+      expect(onSignIn).toHaveBeenCalledOnce();
     });
 
     it(`says what that would add`, async () => {

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { randomInt } from "../randomInt";
 import { repeat } from "../repeat";
 import { between } from "../between";

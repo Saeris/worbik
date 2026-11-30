@@ -46,9 +46,8 @@ export const handlers: RequestHandler[] = [
       : HttpResponse.json({ message: `Nobody` }, { status: 404 })
   ),
   http.get(`https://plc.directory/*`, ({ request }) =>
-    getRequestedDid(request) !== carol.did
-      ? HttpResponse.json({ message: `Nobody` }, { status: 404 })
-      : HttpResponse.json({
+    getRequestedDid(request) === carol.did
+      ? HttpResponse.json({
           "@context": [`https://www.w3.org/ns/did/v1`],
           id: carol.did,
           alsoKnownAs: [`at://${carol.handle}`],
@@ -60,6 +59,7 @@ export const handlers: RequestHandler[] = [
             }
           ]
         })
+      : HttpResponse.json({ message: `Nobody` }, { status: 404 })
   ),
   http.get(`${PDS}/.well-known/oauth-protected-resource`, () =>
     HttpResponse.json({ resource: PDS, authorization_servers: [PDS] })

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import type { Challenge } from "#state";
 import { checkGuesses, readBoard, vouchForBoard } from "../moves";
 

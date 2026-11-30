@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getDiscordEmbed } from "../embed";
 import { getGameHead, getSitemap, toInlineJSON } from "../seo";
 
@@ -153,7 +154,7 @@ describe(`getDiscordEmbed`, () => {
   it(`takes its color from the puzzle's stamp`, () => {
     // Everyone who shares a puzzle gets the same color, and another puzzle gets another
     expect(component.accent_color).toBeGreaterThan(0);
-    expect(component.accent_color).toBeLessThanOrEqual(0xffffff);
+    expect(component.accent_color).toBeLessThanOrEqual(0xff_ff_ff);
     expect(getDiscordEmbed(input).component.accent_color).toBe(
       component.accent_color
     );

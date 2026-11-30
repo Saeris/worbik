@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { render } from "vitest-browser-react";
 import { getSwipeDirection, useSwipe, type SwipeDirection } from "../useSwipe";
 
@@ -119,7 +120,7 @@ describe(`useSwipe`, () => {
     pointer(`pointerdown`, 100, 100, { id: 2 });
     pointer(`pointerup`, 0, 100, { id: 2 });
 
-    expect(rotate).toHaveBeenCalledTimes(1);
+    expect(rotate).toHaveBeenCalledOnce();
   });
 
   it(`leaves the buttons around the board alone`, () => {

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { delay, http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";

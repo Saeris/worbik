@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from "vite-plus/test";
 import { db } from "void/db";
 import { scores } from "../../db/schema";
 import { getCardURL, getShare, getShareHead } from "../share";

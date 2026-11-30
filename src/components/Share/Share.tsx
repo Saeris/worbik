@@ -178,6 +178,7 @@ const Contents: React.FC<ContentsProps> = ({
  */
 export const Share: React.FC<ShareProps> = memo(({ className, ...solve }) => {
   const sheet = useDialogStore();
+  const { hide } = sheet;
 
   return (
     <>
@@ -185,7 +186,7 @@ export const Share: React.FC<ShareProps> = memo(({ className, ...solve }) => {
         Share
       </DialogDisclosure>
       <Sheet store={sheet}>
-        <Contents {...solve} onShared={sheet.hide} />
+        <Contents {...solve} onShared={hide} />
       </Sheet>
     </>
   );

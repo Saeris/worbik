@@ -34,7 +34,7 @@ describe(`getStamp`, () => {
   it(`mirrors each row about its middle`, () => {
     for (const width of [5, 6, 7, 8]) {
       for (const row of getStamp(`a`.repeat(width * 5), width).tiles) {
-        expect([...row].reverse()).toStrictEqual(row);
+        expect(row.toReversed()).toStrictEqual(row);
       }
     }
   });
@@ -62,7 +62,7 @@ describe(`getStampColors`, () => {
         ([red, green, blue]) => 0.2126 * red + 0.7152 * green + 0.0722 * blue
       );
 
-      expect(luma).toStrictEqual([...luma].sort((a, b) => b - a));
+      expect(luma).toStrictEqual(luma.toSorted((a, b) => b - a));
       expect(new Set(luma).size).toBe(luma.length);
     }
   });

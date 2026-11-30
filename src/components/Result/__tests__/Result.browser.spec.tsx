@@ -18,7 +18,7 @@ describe(`result`, () => {
   const retry = vi.fn<() => void>();
   const onSignIn = vi.fn<() => void>();
   const onLeaderboard = vi.fn<() => void>();
-  const tryAgain = page.getByRole(`button`, { name: /^Try(ing)? again/u });
+  const tryAgain = page.getByRole(`button`, { name: /^Try(?:ing)? again/u });
   const today = page.getByRole(`link`, { name: `Play today’s 5×5` });
 
   const show = async (props: Partial<ResultProps>): Promise<void> => {

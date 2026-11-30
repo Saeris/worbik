@@ -92,9 +92,9 @@ describe(`config`, () => {
     });
 
     it(`tells the phone's status bar, which is outside of the page`, async () => {
-      const meta = document.createElement(`meta`);
+      // oxlint-disable-next-line unicorn/prefer-dom-node-append -- the Workers types merge HTMLRewriter's `Element` into the DOM's, so `append` won't type-check with a node
+      const meta = document.head.appendChild(document.createElement(`meta`));
 
-      document.head.append(meta);
       meta.name = `theme-color`;
       document.body.style.backgroundColor = `rgb(1, 2, 3)`;
       onTestFinished(() => {

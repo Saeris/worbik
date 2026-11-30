@@ -55,7 +55,7 @@ const sequence = (seed: number): (() => number) => {
   return () => {
     state = (state + 0x6d_2b_79_f5) | 0;
     let next = Math.imul(state ^ (state >>> 15), 1 | state);
-    next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next;
+    next ^= next + Math.imul(next ^ (next >>> 7), 61 | next);
     return (next ^ (next >>> 14)) >>> 0;
   };
 };

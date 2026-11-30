@@ -123,6 +123,7 @@ describe(`signing in`, () => {
       [`an address elsewhere`, `https://evil.test/phish`],
       // Browsers read this as an address elsewhere, despite how it begins
       [`an address that only looks like a path`, `//evil.test/phish`],
+      // oxlint-disable-next-line no-script-url -- the address is the hostile input under test, and nothing runs it
       [`a script`, `javascript:alert(1)`]
     ])(`never sends a player to %s`, async (_, from) => {
       // This comes back from outside the page, so it could be made to say anything

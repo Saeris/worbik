@@ -34,6 +34,8 @@ const browserProject: TestProjectInlineConfiguration = {
     include: [`src/**/*.browser.spec.{ts,tsx}`],
     exclude: [...configDefaults.exclude],
     setupFiles: [`src/test/setup.browser.ts`],
+    // On CI the two shortest files end a run side by side. Whenever SignIn.chunk finished first, DeleteAccount.chunk was given the real sign-in code in place of the 404 that it asks for, and failed. Why isn't known yet, and one file at a time takes the overlap away.
+    fileParallelism: false,
     browser: {
       enabled: true,
       // Everything that moves respects this, which spares the tests from waiting on every dialog to slide in

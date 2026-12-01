@@ -1,4 +1,21 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from "vite-plus/test";
 import { REQUEST_TIMEOUT, withTimeout } from "../withTimeout";
+
+// A player's server can go quiet, and this is all that stands between them and waiting forever
+const wait = async (): Promise<unknown> => {
+  try {
+    return await withTimeout(new Promise<string>(() => {}));
+  } catch (cause) {
+    return cause;
+  }
+};
 
 describe(`withTimeout`, () => {
   beforeEach(() => {
@@ -10,14 +27,6 @@ describe(`withTimeout`, () => {
   });
 
   it(`gives up on an answer that never comes`, async () => {
-    // A player's server can go quiet, and this is all that stands between them and waiting forever
-    const wait = async (): Promise<unknown> => {
-      try {
-        return await withTimeout(new Promise<string>(() => {}));
-      } catch (cause) {
-        return cause;
-      }
-    };
     const outcome = wait();
 
     await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT);

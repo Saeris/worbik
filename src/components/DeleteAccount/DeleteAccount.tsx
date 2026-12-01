@@ -46,6 +46,7 @@ export const DeleteAccount: React.FC<DeleteAccountProps> = memo(
     const player = usePlayer();
     const [typed, setTyped] = useState(``);
     const [status, setStatus] = useState<Status>(`idle`);
+    const { reload } = navigation;
     const name = player?.handle ?? player?.did ?? ``;
     const confirmed =
       name !== `` && normalizeHandle(typed) === normalizeHandle(name);
@@ -157,11 +158,7 @@ export const DeleteAccount: React.FC<DeleteAccountProps> = memo(
           <p role="alert" className={styles.error}>
             Worbik has been updated, so this page has to be reloaded first.
             Nothing was deleted.{` `}
-            <button
-              type="button"
-              className={styles.link}
-              onClick={navigation.reload}
-            >
+            <button type="button" className={styles.link} onClick={reload}>
               Reload
             </button>
           </p>

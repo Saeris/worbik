@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { stopAnswering } from "#test/game";
 import { carol, PDS } from "#test/handlers";
@@ -122,6 +123,7 @@ describe(`signing in`, () => {
       [`an address elsewhere`, `https://evil.test/phish`],
       // Browsers read this as an address elsewhere, despite how it begins
       [`an address that only looks like a path`, `//evil.test/phish`],
+      // oxlint-disable-next-line no-script-url -- the address is the hostile input under test, and nothing runs it
       [`a script`, `javascript:alert(1)`]
     ])(`never sends a player to %s`, async (_, from) => {
       // This comes back from outside the page, so it could be made to say anything
@@ -263,7 +265,7 @@ describe(`signing in`, () => {
       await signInAs(alice);
       await signOut(alice.did);
 
-      expect(told).toHaveBeenCalledTimes(1);
+      expect(told).toHaveBeenCalledOnce();
       await expect(getProof(alice.did, SUBMIT_SCORE)).rejects.toThrow(
         SignedOutError
       );

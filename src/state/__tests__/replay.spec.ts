@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import type { Size } from "../../utils/sizes";
 import { Grid } from "../Grid";
 import { PuzzleState } from "../PuzzleState";
@@ -97,32 +98,32 @@ describe(`replay`, () => {
   });
 });
 
+/** Every board that a move leads to, worked out the long way, by making each of them */
+const reachable = (board: string, columns: Size): Set<string> => {
+  const { height } = new Grid(board, columns);
+  const moves = new Set<string>();
+
+  for (let row = 0; row < height; row += 1) {
+    moves.add(new Grid(board, columns).rotateRowLeft(row).toString());
+    moves.add(new Grid(board, columns).rotateRowRight(row).toString());
+  }
+
+  for (let column = 0; column < columns; column += 1) {
+    moves.add(new Grid(board, columns).rotateColUp(column).toString());
+    moves.add(new Grid(board, columns).rotateColDown(column).toString());
+  }
+
+  return moves;
+};
+
+/** A board with few enough letters that lines of identical ones turn up */
+const scramble = (length: number, letters: string): string =>
+  Array.from(
+    { length },
+    () => letters[Math.floor(Math.random() * letters.length)]
+  ).join(``);
+
 describe(`isMove`, () => {
-  /** Every board that a move leads to, worked out the long way, by making each of them */
-  const reachable = (board: string, columns: Size): Set<string> => {
-    const { height } = new Grid(board, columns);
-    const moves = new Set<string>();
-
-    for (let row = 0; row < height; row += 1) {
-      moves.add(new Grid(board, columns).rotateRowLeft(row).toString());
-      moves.add(new Grid(board, columns).rotateRowRight(row).toString());
-    }
-
-    for (let column = 0; column < columns; column += 1) {
-      moves.add(new Grid(board, columns).rotateColUp(column).toString());
-      moves.add(new Grid(board, columns).rotateColDown(column).toString());
-    }
-
-    return moves;
-  };
-
-  /** A board with few enough letters that lines of identical ones turn up */
-  const scramble = (length: number, letters: string): string =>
-    Array.from(
-      { length },
-      () => letters[Math.floor(Math.random() * letters.length)]
-    ).join(``);
-
   it.each([
     [5, 5],
     [5, 8],

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { render } from "vitest-browser-react";
 import { getSwipeDirection, useSwipe, type SwipeDirection } from "../useSwipe";
 
@@ -17,6 +18,23 @@ describe(`getSwipeDirection`, () => {
   });
 });
 
+const pointer = (
+  type: string,
+  x: number,
+  y: number,
+  { id = 1, isPrimary = true, target = `[data-row]` } = {}
+): void => {
+  document.querySelector(target)!.dispatchEvent(
+    new PointerEvent(type, {
+      bubbles: true,
+      clientX: x,
+      clientY: y,
+      pointerId: id,
+      isPrimary
+    })
+  );
+};
+
 describe(`useSwipe`, () => {
   const rotate = vi.fn<(rowOrCol: number, dir: SwipeDirection) => void>();
 
@@ -31,23 +49,6 @@ describe(`useSwipe`, () => {
       </button>
     </div>
   );
-
-  const pointer = (
-    type: string,
-    x: number,
-    y: number,
-    { id = 1, isPrimary = true, target = `[data-row]` } = {}
-  ): void => {
-    document.querySelector(target)!.dispatchEvent(
-      new PointerEvent(type, {
-        bubbles: true,
-        clientX: x,
-        clientY: y,
-        pointerId: id,
-        isPrimary
-      })
-    );
-  };
 
   beforeEach(async () => {
     await render(<Board />);
@@ -119,7 +120,7 @@ describe(`useSwipe`, () => {
     pointer(`pointerdown`, 100, 100, { id: 2 });
     pointer(`pointerup`, 0, 100, { id: 2 });
 
-    expect(rotate).toHaveBeenCalledTimes(1);
+    expect(rotate).toHaveBeenCalledOnce();
   });
 
   it(`leaves the buttons around the board alone`, () => {

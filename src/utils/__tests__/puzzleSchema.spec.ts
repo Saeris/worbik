@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import * as v from "valibot";
 import { puzzleSchema } from "../puzzleSchema";
 

@@ -1,3 +1,4 @@
+import { afterEach, beforeAll, vi } from "vite-plus/test";
 import { cleanup } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
 import { network } from "./network";

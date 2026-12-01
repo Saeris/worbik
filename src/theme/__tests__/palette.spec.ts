@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { readFileSync } from "node:fs";
 import Color from "colorjs.io";
 import { deficiencies, type ColorMatrix } from "../vision";
@@ -130,9 +131,10 @@ describe.each(schemes)(`tile states in the %s color scheme`, (scheme) => {
   });
 });
 
+// WCAG asks for a contrast of 3:1 between a focus indicator and the colors next to it
+const contrast = (a: Color, b: Color): number => a.contrast(b, `WCAG21`);
+
 describe.each(schemes)(`the focus ring in the %s color scheme`, (scheme) => {
-  // WCAG asks for a contrast of 3:1 between a focus indicator and the colors next to it
-  const contrast = (a: Color, b: Color): number => a.contrast(b, `WCAG21`);
   const outline = token(colorOf(`focus-outline`), scheme);
   const gap = token(colorOf(`focus-gap`), scheme);
 

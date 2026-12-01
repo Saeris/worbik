@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { randomInt } from "../randomInt";
 import { repeat } from "../repeat";
 import { between } from "../between";
@@ -10,7 +11,9 @@ describe(`randomInt`, () => {
       [1, 5],
       [25, 250],
       ...[5, 6, 7, 8].flatMap((min, _, arr) =>
-        arr.map((max) => [min, max].sort((a, b) => a - b) as [number, number])
+        arr.map(
+          (max) => [min, max].toSorted((a, b) => a - b) as [number, number]
+        )
       )
     ]);
 

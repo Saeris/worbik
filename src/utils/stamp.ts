@@ -39,10 +39,10 @@ export const SHADES = SHADES_OKLCH.length - 1;
 
 /** Reduces text to a number, such that any change to the text gives an unrelated one (FNV-1a) */
 const hash = (text: string): number => {
-  let result = 0x811c9dc5;
+  let result = 0x81_1c_9d_c5;
 
   for (let index = 0; index < text.length; index++) {
-    result = Math.imul(result ^ text.charCodeAt(index), 0x01000193);
+    result = Math.imul(result ^ text.charCodeAt(index), 0x01_00_01_93);
   }
 
   return result >>> 0;
@@ -53,9 +53,9 @@ const sequence = (seed: number): (() => number) => {
   let state = seed;
 
   return () => {
-    state = (state + 0x6d2b79f5) | 0;
+    state = (state + 0x6d_2b_79_f5) | 0;
     let next = Math.imul(state ^ (state >>> 15), 1 | state);
-    next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next;
+    next ^= next + Math.imul(next ^ (next >>> 7), 61 | next);
     return (next ^ (next >>> 14)) >>> 0;
   };
 };
@@ -89,6 +89,15 @@ export const getStamp = (challenge: string, width: number): Stamp => {
   };
 };
 
+/** Encodes a linear sRGB channel as a channel from 0 to 255 */
+const channel = (linear: number): number => {
+  const encoded =
+    linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055;
+
+  // A color that sRGB can't show is brought to the nearest one that it can
+  return Math.round(Math.min(1, Math.max(0, encoded)) * 255);
+};
+
 /** Converts an OKLCH color to sRGB, with each channel from 0 to 255 */
 const toRGB = (lightness: number, chroma: number, hue: number): RGB => {
   const angle = (hue * Math.PI) / 180;
@@ -97,15 +106,6 @@ const toRGB = (lightness: number, chroma: number, hue: number): RGB => {
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const channel = (linear: number): number => {
-    const encoded =
-      linear <= 0.0031308
-        ? 12.92 * linear
-        : 1.055 * linear ** (1 / 2.4) - 0.055;
-
-    // A color that sRGB can't show is brought to the nearest one that it can
-    return Math.round(Math.min(1, Math.max(0, encoded)) * 255);
-  };
 
   return [
     channel(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),

@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { delay, http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -29,15 +30,15 @@ const Game: React.FC<{ win: boolean }> = ({ win }) => {
   return <output>{score.status}</output>;
 };
 
+const settled = async (status: Score[`status`]): Promise<void> => {
+  await expect.poll(() => score.status).toBe(status);
+};
+
 describe(`useScore`, () => {
   /** Every score that reached the server, along with what it was sent with */
   let posts: { body: unknown; authorization: string | null }[];
   /** How many times a leaderboard was read */
   let reads: number;
-
-  const settled = async (status: Score[`status`]): Promise<void> => {
-    await expect.poll(() => score.status).toBe(status);
-  };
 
   beforeEach(() => {
     vi.spyOn(console, `error`).mockImplementation(() => {});

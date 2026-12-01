@@ -130,6 +130,7 @@ const Today: React.FC<TodayProps> = ({
 export const SizePicker: React.FC<SizePickerProps> = memo(
   ({ puzzleID, width, height, className }) => {
     const picker = useDialogStore();
+    const { hide } = picker;
     const [opened, setOpened] = useState(0);
 
     const noteTime = useCallback(() => {
@@ -153,7 +154,7 @@ export const SizePicker: React.FC<SizePickerProps> = memo(
             width={width}
             height={height}
             now={opened}
-            onPick={picker.hide}
+            onPick={hide}
           />
         </Sheet>
       </>

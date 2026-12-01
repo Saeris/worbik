@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getPuzzleID } from "../getPuzzleID";
 import {
   adoptGames,

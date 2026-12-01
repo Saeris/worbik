@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getPuzzleID } from "../getPuzzleID";
 import { filterExpiredDates, isExpired } from "../isExpired";
 import type { PuzzleSchema } from "../puzzleSchema";

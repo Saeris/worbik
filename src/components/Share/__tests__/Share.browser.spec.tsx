@@ -1,3 +1,4 @@
+import { describe, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
 import { body, comesToRest } from "#test/game";
@@ -16,6 +17,16 @@ const offerSharing = (share: (data: ShareData) => Promise<void>): void => {
   });
 };
 
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
+const card = (): URLSearchParams =>
+  new URL(
+    document.querySelector(`img`)?.getAttribute(`src`) ?? ``,
+    location.origin
+  ).searchParams;
+
 describe(`share`, () => {
   const sheet = page.getByRole(`dialog`);
   const sharing = page.getByRole(`button`, { name: `Share…` });
@@ -26,16 +37,6 @@ describe(`share`, () => {
     await expect.element(sheet).toBeVisible();
     await comesToRest(sheet);
   };
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
-  };
-
-  const card = (): URLSearchParams =>
-    new URL(
-      document.querySelector(`img`)?.getAttribute(`src`) ?? ``,
-      location.origin
-    ).searchParams;
 
   it(`links to the puzzle alone for a score that isn't posted`, async () => {
     await open();
@@ -170,7 +171,7 @@ describe(`share`, () => {
       await open({ onSignIn });
       await page.getByRole(`button`, { name: `Post my score` }).click();
 
-      expect(onSignIn).toHaveBeenCalledTimes(1);
+      expect(onSignIn).toHaveBeenCalledOnce();
     });
 
     it(`says what that would add`, async () => {

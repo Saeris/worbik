@@ -1,3 +1,4 @@
+import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import { P256PrivateKeyExportable } from "@atcute/crypto";
 import type {
   DidDocumentResolver,

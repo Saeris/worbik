@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getMonthLength, getWeeks, toDayKey } from "../calendar";
 
 describe(`toDayKey`, () => {

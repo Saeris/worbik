@@ -30,6 +30,30 @@ const puzzles = kv.map<Challenge>(`puzzles`);
 
 const remembered = new Map<string, { puzzle: Challenge; until: number }>();
 
+const create = async (
+  id: string,
+  config: v.InferOutput<typeof puzzleSchema>
+): Promise<Challenge | null> => {
+  // A past puzzle that was never stored is gone, and a future one would let players solve a puzzle before its day
+  if (id !== getPuzzleID(config)) return null;
+
+  const puzzle = generate(
+    config,
+    await seededRandom(`${env.PUZZLE_SECRET}:${id}`),
+    // A puzzle is kept for good, so this can't be left to whatever happens to be set
+    import.meta.env.DEV ? env.PUZZLE_SCRAMBLE : undefined
+  ).toChallenge();
+
+  try {
+    await puzzles.put(id, puzzle);
+  } catch (err: unknown) {
+    // The same puzzle will be derived again on the next request, so the game remains playable
+    console.error(`Failed to store puzzle ${id}`, err);
+  }
+
+  return puzzle;
+};
+
 /**
  * Retrieves the puzzle with the given ID, creating it if it's the first
  * time that the currently playable puzzle has been asked for.
@@ -59,30 +83,6 @@ export const getPuzzle = async (id: string): Promise<Challenge | null> => {
 
   if (puzzle) {
     remembered.set(id, { puzzle, until: Date.now() + REMEMBER_FOR });
-  }
-
-  return puzzle;
-};
-
-const create = async (
-  id: string,
-  config: v.InferOutput<typeof puzzleSchema>
-): Promise<Challenge | null> => {
-  // A past puzzle that was never stored is gone, and a future one would let players solve a puzzle before its day
-  if (id !== getPuzzleID(config)) return null;
-
-  const puzzle = generate(
-    config,
-    await seededRandom(`${env.PUZZLE_SECRET}:${id}`),
-    // A puzzle is kept for good, so this can't be left to whatever happens to be set
-    import.meta.env.DEV ? env.PUZZLE_SCRAMBLE : undefined
-  ).toChallenge();
-
-  try {
-    await puzzles.put(id, puzzle);
-  } catch (err: unknown) {
-    // The same puzzle will be derived again on the next request, so the game remains playable
-    console.error(`Failed to store puzzle ${id}`, err);
   }
 
   return puzzle;

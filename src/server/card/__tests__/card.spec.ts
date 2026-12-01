@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { inflateSync } from "node:zlib";
 import { CARD_HEIGHT, CARD_WIDTH, drawCard, renderCard } from "../card";
 import { deflate } from "../deflate";
@@ -37,10 +38,10 @@ const readRows = (file: Uint8Array, stride: number): Uint8Array => {
   return rows;
 };
 
-describe(`deflate`, () => {
-  const roundTrip = (bytes: Uint8Array): Uint8Array =>
-    new Uint8Array(inflateSync(deflate(bytes)));
+const roundTrip = (bytes: Uint8Array): Uint8Array =>
+  new Uint8Array(inflateSync(deflate(bytes)));
 
+describe(`deflate`, () => {
   it(`makes something that any decompressor can restore`, () => {
     // A browser or a chat app reads these files with its own decompressor, which has to make sense of them
     const bytes = Uint8Array.from(
@@ -126,6 +127,11 @@ describe(`a share card`, () => {
   };
   const score = { moves: 42, player: `@alice.test` };
   const stride = CARD_WIDTH / 2;
+  // The left half of the card, where the stamp is, and nothing else
+  const stampOf = (rows: Uint8Array): number[] =>
+    Array.from({ length: CARD_HEIGHT }, (_, y) => [
+      ...rows.subarray(y * stride, y * stride + 280)
+    ]).flat();
 
   it(`is the size that link previews are shown at`, () => {
     const header = readChunks(renderCard(puzzle)).IHDR;
@@ -168,11 +174,6 @@ describe(`a share card`, () => {
       score: { moves: 58, player: `@bob.test` }
     });
     const plain = drawCard(puzzle);
-    // The left half of the card, where the stamp is, and nothing else
-    const stampOf = (rows: Uint8Array): number[] =>
-      Array.from({ length: CARD_HEIGHT }, (_, y) => [
-        ...rows.subarray(y * stride, y * stride + 280)
-      ]).flat();
 
     expect(theirs.palette).toStrictEqual(mine.palette);
     expect(stampOf(theirs.rows)).toStrictEqual(stampOf(mine.rows));

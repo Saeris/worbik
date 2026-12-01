@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi
+} from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
@@ -10,22 +18,22 @@ import { Config } from "../Config";
 
 const alice = { did: `did:plc:alice`, handle: `alice.test` } as const;
 
+const scheme = (value: string): HTMLInputElement | null =>
+  document.querySelector(`input[value="${value}"]`);
+
+const pick = async (name: string): Promise<void> => {
+  await page.getByRole(`radio`, { name }).click({ force: true });
+};
+
+const press = async (name: string): Promise<void> => {
+  await page.getByRole(`button`, { name }).click();
+};
+
 describe(`config`, () => {
   const onDelete = vi.fn<() => void>();
 
   const open = async (): Promise<void> => {
     await render(<Config onDelete={onDelete} />);
-  };
-
-  const scheme = (value: string): HTMLInputElement | null =>
-    document.querySelector(`input[value="${value}"]`);
-
-  const pick = async (name: string): Promise<void> => {
-    await page.getByRole(`radio`, { name }).click({ force: true });
-  };
-
-  const press = async (name: string): Promise<void> => {
-    await page.getByRole(`button`, { name }).click();
   };
 
   afterEach(() => {
@@ -84,6 +92,7 @@ describe(`config`, () => {
     });
 
     it(`tells the phone's status bar, which is outside of the page`, async () => {
+      // oxlint-disable-next-line unicorn/prefer-dom-node-append -- the Workers types merge HTMLRewriter's `Element` into the DOM's, so `append` won't type-check with a node
       const meta = document.head.appendChild(document.createElement(`meta`));
 
       meta.name = `theme-color`;
@@ -161,7 +170,7 @@ describe(`config`, () => {
       await open();
       await press(`Delete my Worbik data`);
 
-      expect(onDelete).toHaveBeenCalledTimes(1);
+      expect(onDelete).toHaveBeenCalledOnce();
       expect(getPlayer()).toStrictEqual(alice);
     });
   });

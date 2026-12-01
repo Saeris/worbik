@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from "vite-plus/test";
 import { db } from "void/db";
 import { scores } from "../../db/schema";
 import { getCardURL, getShare, getShareHead } from "../share";
@@ -22,18 +30,18 @@ const metaOf = (head: ReturnType<typeof getShareHead>, key: string): unknown =>
       (`name` in meta && meta.name === key)
   )?.content;
 
-describe(`getShare`, () => {
-  /** Puts a score on the puzzle's leaderboard */
-  const post = async (handle: string | null): Promise<void> => {
-    await db.insert(scores).values({
-      puzzle,
-      did: `did:plc:alice`,
-      handle,
-      moves: 42,
-      createdAt: new Date()
-    });
-  };
+/** Puts a score on the puzzle's leaderboard */
+const post = async (handle: string | null): Promise<void> => {
+  await db.insert(scores).values({
+    puzzle,
+    did: `did:plc:alice`,
+    handle,
+    moves: 42,
+    createdAt: new Date()
+  });
+};
 
+describe(`getShare`, () => {
   beforeEach(() => {
     keepPuzzle(puzzle, [37, `Ajoouubidm`, `solution..`]);
   });

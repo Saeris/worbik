@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getPuzzleID } from "../getPuzzleID";
 import {
   isOpenForScores,

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { Grid } from "../Grid";
 
 describe(`grid`, () => {

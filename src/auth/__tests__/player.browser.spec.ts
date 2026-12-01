@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import {
   getPlayer,
   setPlayer,
@@ -54,10 +55,10 @@ describe(`the player who is signed in`, () => {
     const unsubscribe = subscribeToPlayer(listener);
 
     setPlayer(alice);
-    expect(listener).toHaveBeenCalledTimes(1);
+    expect(listener).toHaveBeenCalledOnce();
 
     unsubscribe();
     setPlayer(null);
-    expect(listener).toHaveBeenCalledTimes(1);
+    expect(listener).toHaveBeenCalledOnce();
   });
 });

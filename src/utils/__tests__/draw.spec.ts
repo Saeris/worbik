@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { drawFrom, drawNRandom, drawRandom } from "../draw";
 import { repeat } from "../repeat";
 

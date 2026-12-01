@@ -21,6 +21,7 @@ export const Game: React.FC<GameProps> = ({ puzzleID, init, persist }) => {
   const expired = usePostedGames(puzzleID, state.win, state.resume);
   const score = useScore(puzzleID, state.win, state.history);
   const { width, height } = state.initial;
+  const { retry: retryMove } = state;
   // What the drawer is showing over the game, if it's open. The game stays as it is underneath.
   const [view, setView] = useState<View | null>(null);
 
@@ -67,7 +68,7 @@ export const Game: React.FC<GameProps> = ({ puzzleID, init, persist }) => {
             {state.stalled ? (
               <>
                 {`Couldn’t check that move. `}
-                <button type="button" onClick={state.retry}>
+                <button type="button" onClick={retryMove}>
                   Try again
                 </button>
               </>

@@ -27,7 +27,7 @@ export interface Streaks {
  * once a whole day has passed without a puzzle being solved.
  */
 export const getStreaks = (days: readonly string[], today: string): Streaks => {
-  const played = [...new Set(days.map(toDayNumber))].sort((a, b) => a - b);
+  const played = [...new Set(days.map(toDayNumber))].toSorted((a, b) => a - b);
   const now = toDayNumber(today);
   let best = 0;
   let run = 0;

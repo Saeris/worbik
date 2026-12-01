@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -13,6 +14,9 @@ const alice = { did: `did:plc:alice`, handle: `alice.test` } as const;
 /** A game of two moves, which is what a save looks like */
 const underWay = `5|bcaefd,abcefd,abcfde|ABC   `;
 const solved = `5|bcaefd,abcefd,abcdef|ABCDEF`;
+
+const link = (size: string): HTMLAnchorElement | null =>
+  document.querySelector(`a[href="/${size}"]`);
 
 describe(`sizePicker`, () => {
   const visit = vi.fn<(href: string) => void>();
@@ -31,9 +35,6 @@ describe(`sizePicker`, () => {
     await expect.element(body).toMatchTextContent(`Today’s puzzles`);
     await comesToRest(page.getByRole(`dialog`));
   };
-
-  const link = (size: string): HTMLAnchorElement | null =>
-    document.querySelector(`a[href="/${size}"]`);
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: [`Date`] });

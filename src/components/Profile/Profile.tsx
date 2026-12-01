@@ -450,7 +450,17 @@ export const Profile: React.FC<ProfileProps> = ({ onSignIn }) => {
 
   return (
     <div className={styles.profile}>
-      {!player ? (
+      {player ? (
+        history === undefined ? (
+          <p className={styles.empty}>Loading…</p>
+        ) : history === null ? (
+          <p className={styles.empty}>
+            Couldn’t load your profile. Check your connection and try again.
+          </p>
+        ) : (
+          <Details player={player} history={history} />
+        )
+      ) : (
         <div className={styles.empty}>
           <strong>Sign in to keep a streak</strong>
           <p>
@@ -461,14 +471,6 @@ export const Profile: React.FC<ProfileProps> = ({ onSignIn }) => {
             Sign in
           </button>
         </div>
-      ) : history === undefined ? (
-        <p className={styles.empty}>Loading…</p>
-      ) : history === null ? (
-        <p className={styles.empty}>
-          Couldn’t load your profile. Check your connection and try again.
-        </p>
-      ) : (
-        <Details player={player} history={history} />
       )}
     </div>
   );

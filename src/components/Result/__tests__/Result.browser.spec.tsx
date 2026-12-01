@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -13,11 +14,15 @@ const ranking: Ranking = {
   you: { ...alices, place: 1 }
 };
 
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
 describe(`result`, () => {
   const retry = vi.fn<() => void>();
   const onSignIn = vi.fn<() => void>();
   const onLeaderboard = vi.fn<() => void>();
-  const tryAgain = page.getByRole(`button`, { name: /^Try(ing)? again/u });
+  const tryAgain = page.getByRole(`button`, { name: /^Try(?:ing)? again/u });
   const today = page.getByRole(`link`, { name: `Play today’s 5×5` });
 
   const show = async (props: Partial<ResultProps>): Promise<void> => {
@@ -40,10 +45,6 @@ describe(`result`, () => {
     );
   };
 
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
-  };
-
   beforeEach(() => {
     setPlayer(alice);
   });
@@ -63,7 +64,7 @@ describe(`result`, () => {
 
     await tryAgain.click();
 
-    expect(retry).toHaveBeenCalledTimes(1);
+    expect(retry).toHaveBeenCalledOnce();
   });
 
   it(`keeps the score on a shared link when the leaderboard couldn't be loaded`, async () => {
@@ -126,7 +127,7 @@ describe(`result`, () => {
 
     await page.getByRole(`button`, { name: `Sign in again` }).click();
 
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(onSignIn).toHaveBeenCalledOnce();
   });
 
   it(`says nothing of the leaderboard before a score is posted`, async () => {

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { getStamp, getStampColors, SHADES } from "../stamp";
 
 const challenge = `ajoouubidmrdoypkpiaavomcl`;
@@ -33,7 +34,7 @@ describe(`getStamp`, () => {
   it(`mirrors each row about its middle`, () => {
     for (const width of [5, 6, 7, 8]) {
       for (const row of getStamp(`a`.repeat(width * 5), width).tiles) {
-        expect([...row].reverse()).toStrictEqual(row);
+        expect(row.toReversed()).toStrictEqual(row);
       }
     }
   });
@@ -49,6 +50,12 @@ describe(`getStamp`, () => {
   });
 });
 
+// The hues of sRGB's own red, green and blue, each of which should come out strongest in its own channel
+const strongest = (hue: number): number => {
+  const color = getStampColors(hue)[2];
+  return color.indexOf(Math.max(...color));
+};
+
 describe(`getStampColors`, () => {
   it(`has a color for every shade, and one more for the edge of the darkest`, () => {
     expect(getStampColors(200)).toHaveLength(SHADES + 1);
@@ -61,7 +68,7 @@ describe(`getStampColors`, () => {
         ([red, green, blue]) => 0.2126 * red + 0.7152 * green + 0.0722 * blue
       );
 
-      expect(luma).toStrictEqual([...luma].sort((a, b) => b - a));
+      expect(luma).toStrictEqual(luma.toSorted((a, b) => b - a));
       expect(new Set(luma).size).toBe(luma.length);
     }
   });
@@ -79,12 +86,6 @@ describe(`getStampColors`, () => {
   });
 
   it(`leans towards the hue that it's given`, () => {
-    // The hues of sRGB's own red, green and blue, each of which should come out strongest in its own channel
-    const strongest = (hue: number): number => {
-      const color = getStampColors(hue)[2];
-      return color.indexOf(Math.max(...color));
-    };
-
     expect(strongest(29)).toBe(0);
     expect(strongest(142)).toBe(1);
     expect(strongest(264)).toBe(2);

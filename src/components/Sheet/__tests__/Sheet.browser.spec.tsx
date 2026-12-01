@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { DialogProvider } from "@ariakit/react";
 import { render } from "vitest-browser-react";
 import { page } from "vite-plus/test/browser";
@@ -31,18 +32,18 @@ describe(`isSwipedAway`, () => {
   });
 });
 
+const open = async (): Promise<void> => {
+  await render(
+    <DialogProvider defaultOpen>
+      <Sheet aria-label="Menu">
+        <button type="button">How to play</button>
+      </Sheet>
+    </DialogProvider>
+  );
+};
+
 describe(`sheet`, () => {
   const sheet = page.getByRole(`dialog`, { name: `Menu` });
-
-  const open = async (): Promise<void> => {
-    await render(
-      <DialogProvider defaultOpen>
-        <Sheet aria-label="Menu">
-          <button type="button">How to play</button>
-        </Sheet>
-      </DialogProvider>
-    );
-  };
 
   /** Scrolls the sheet down, as a swipe would, by the given share of how far it can go */
   const swipe = (share: number): void => {

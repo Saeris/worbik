@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import "#theme/theme.css";
 import "#theme/global.css";
 import { http, HttpResponse } from "msw";
@@ -27,40 +28,46 @@ const start = `eabcdjfghiklmnopqrstuvwxy`;
 const challenge: Challenge = [2, start, solution];
 const init: PuzzleStateInit = [5, PuzzleState.compare(start, solution), 2];
 
+const arrow = (name: string): ReturnType<typeof page.getByRole> =>
+  page.getByRole(`button`, { name });
+
+const open = async (): ReturnType<typeof render> =>
+  render(
+    <Router>
+      <Game puzzleID={puzzle} init={init} />
+    </Router>
+  );
+
+/** The letters on the board, row by row */
+const letters = (): string =>
+  [...document.querySelectorAll(`[data-row]`)]
+    .map((tile) => tile.querySelector(`span`)?.textContent)
+    .join(``)
+    .toLowerCase();
+
+/** The line that says how the player is getting on, which goes when the puzzle is solved */
+const status = (): string =>
+  document.querySelector(`main > p`)?.textContent ?? ``;
+
+const tile = (row: number, column: number): Element | null =>
+  document.querySelector(`[data-row="${row}"][data-column="${column}"]`);
+
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
+const press = async (name: string): Promise<void> => {
+  await arrow(name).click();
+};
+
+const leadTo = async (name: string): Promise<void> => {
+  await press(`Menu`);
+  await press(name);
+};
+
 describe(`game`, () => {
-  const arrow = (name: string): ReturnType<typeof page.getByRole> =>
-    page.getByRole(`button`, { name });
   const notice = arrow(`Your sign-in has run out. Sign in again`);
   const result = page.getByRole(`region`, { name: `Result` });
-
-  const open = async (): ReturnType<typeof render> =>
-    render(
-      <Router>
-        <Game puzzleID={puzzle} init={init} />
-      </Router>
-    );
-
-  const press = async (name: string): Promise<void> => {
-    await arrow(name).click();
-  };
-
-  /** The letters on the board, row by row */
-  const letters = (): string =>
-    [...document.querySelectorAll(`[data-row]`)]
-      .map((tile) => tile.querySelector(`span`)?.textContent)
-      .join(``)
-      .toLowerCase();
-
-  /** The line that says how the player is getting on, which goes when the puzzle is solved */
-  const status = (): string =>
-    document.querySelector(`main > p`)?.textContent ?? ``;
-
-  const tile = (row: number, column: number): Element | null =>
-    document.querySelector(`[data-row="${row}"][data-column="${column}"]`);
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
-  };
 
   const solve = async (): Promise<void> => {
     await press(`Rotate row 1 left`);
@@ -243,11 +250,6 @@ describe(`game`, () => {
   });
 
   describe(`the menu`, () => {
-    const leadTo = async (name: string): Promise<void> => {
-      await press(`Menu`);
-      await press(name);
-    };
-
     it(`explains the size of board that's being played`, async () => {
       await open();
       await leadTo(`How to play`);

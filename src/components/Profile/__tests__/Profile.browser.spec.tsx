@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { page } from "vite-plus/test/browser";
 import { render } from "vitest-browser-react";
@@ -27,30 +28,30 @@ const serve = (
   );
 };
 
+const press = async (name: string): Promise<void> => {
+  await page.getByRole(`button`, { name }).click();
+};
+
+const showYear = async (): Promise<void> => {
+  await page.getByRole(`radio`, { name: `Year` }).click({ force: true });
+};
+
+const says = async (words: string): Promise<void> => {
+  await expect.element(body).toMatchTextContent(words);
+};
+
+/** The figure that's shown under the given name */
+const stat = (name: string): string | null | undefined =>
+  [...document.querySelectorAll(`dl > div`)]
+    .find((entry) => entry.querySelector(`dt`)?.textContent === name)
+    ?.querySelector(`dd`)?.textContent;
+
 describe(`profile`, () => {
   const onSignIn = vi.fn<() => void>();
 
   const open = async (): Promise<void> => {
     await render(<Profile onSignIn={onSignIn} />);
   };
-
-  const press = async (name: string): Promise<void> => {
-    await page.getByRole(`button`, { name }).click();
-  };
-
-  const showYear = async (): Promise<void> => {
-    await page.getByRole(`radio`, { name: `Year` }).click({ force: true });
-  };
-
-  const says = async (words: string): Promise<void> => {
-    await expect.element(body).toMatchTextContent(words);
-  };
-
-  /** The figure that's shown under the given name */
-  const stat = (name: string): string | null | undefined =>
-    [...document.querySelectorAll(`dl > div`)]
-      .find((entry) => entry.querySelector(`dt`)?.textContent === name)
-      ?.querySelector(`dd`)?.textContent;
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: [`Date`] });
@@ -70,7 +71,7 @@ describe(`profile`, () => {
     await open();
     await press(`Sign in`);
 
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(onSignIn).toHaveBeenCalledOnce();
     expect(asked).toBe(false);
   });
 

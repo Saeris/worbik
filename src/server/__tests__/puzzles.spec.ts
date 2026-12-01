@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from "vite-plus/test";
 import type { Challenge } from "../../state";
 import type * as Puzzles from "../puzzles";
 
@@ -171,7 +179,7 @@ describe(`puzzles`, () => {
       await getPuzzle(today);
 
       await expect(getPuzzle(today)).resolves.toStrictEqual(stored);
-      expect(get).toHaveBeenCalledTimes(1);
+      expect(get).toHaveBeenCalledOnce();
     });
 
     it(`stores a puzzle once, however long the store takes to show it`, async () => {
@@ -183,7 +191,7 @@ describe(`puzzles`, () => {
       await getPuzzle(today);
 
       await expect(getPuzzle(today)).resolves.toStrictEqual(first);
-      expect(put).toHaveBeenCalledTimes(1);
+      expect(put).toHaveBeenCalledOnce();
     });
 
     it(`comes to serve the stored puzzle when another Worker's was kept over its own`, async () => {

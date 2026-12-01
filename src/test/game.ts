@@ -5,6 +5,7 @@ import {
   type StrictRequest,
   type DefaultBodyType
 } from "msw";
+import { expect, onTestFinished, vi } from "vite-plus/test";
 import { page, type Locator } from "vite-plus/test/browser";
 import { checkGuesses } from "#server/moves";
 import type { Challenge } from "#state";

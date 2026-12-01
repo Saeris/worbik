@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi
+} from "vite-plus/test";
 import type { Nsid } from "@atcute/lexicons";
 import { http, HttpResponse } from "msw";
 import { db } from "void/db";

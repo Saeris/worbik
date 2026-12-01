@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -16,12 +17,12 @@ const Solved: React.FC = () => {
   return null;
 };
 
-describe(`useScore, on a page that's out of date`, () => {
-  const solve = async (): Promise<void> => {
-    await render(<Solved />);
-    await expect.poll(() => score.status).toBe(`failed`);
-  };
+const solve = async (): Promise<void> => {
+  await render(<Solved />);
+  await expect.poll(() => score.status).toBe(`failed`);
+};
 
+describe(`useScore, on a page that's out of date`, () => {
   beforeEach(() => {
     vi.spyOn(console, `error`).mockImplementation(() => {});
     // What a page sees once a deployment has replaced the file that it would have fetched, which fails for real
@@ -45,7 +46,7 @@ describe(`useScore, on a page that's out of date`, () => {
     await solve();
     score.retry();
 
-    expect(reload).toHaveBeenCalledTimes(1);
+    expect(reload).toHaveBeenCalledOnce();
   });
 
   it(`doesn't load the page again without a connection`, async () => {

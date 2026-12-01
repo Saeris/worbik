@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { delay, http, HttpResponse } from "msw";
 import { render } from "vitest-browser-react";
 import { setPlayer } from "#auth/player";
@@ -147,15 +148,15 @@ describe(`usePuzzle`, () => {
   });
 });
 
+/** The same board, but one that keeps its game on the device */
+const Saved: React.FC = () => {
+  // oxlint-disable-next-line react/globals -- hands the hook's result to the tests, which then read it
+  puzzle = usePuzzle(`12-31-2099_3x2`, init, true);
+
+  return <output>{puzzle.moves}</output>;
+};
+
 describe(`restoring a saved game`, () => {
-  /** The same board, but one that keeps its game on the device */
-  const Saved: React.FC = () => {
-    // oxlint-disable-next-line react/globals -- hands the hook's result to the tests, which then read it
-    puzzle = usePuzzle(`12-31-2099_3x2`, init, true);
-
-    return <output>{puzzle.moves}</output>;
-  };
-
   const id = `12-31-2099_3x2`;
 
   it(`picks up a game of this puzzle where it was left`, async () => {
@@ -237,6 +238,15 @@ describe(`restoring a saved game`, () => {
   });
 });
 
+const solve = (): void => {
+  puzzle.rotate(0, `left`);
+  puzzle.rotate(1, `left`);
+};
+
+const won = async (): Promise<void> => {
+  await expect.poll(() => puzzle.win).toBe(true);
+};
+
 describe(`staying in step with the server`, () => {
   const id = getPuzzleID();
   const solution = `abcdefghijklmnopqrstuvwxy`;
@@ -258,16 +268,8 @@ describe(`staying in step with the server`, () => {
     return <output>{puzzle.moves}</output>;
   };
 
+  // oxlint-disable-next-line unicorn/consistent-function-scoping -- false positive: it renders `Played`, from this scope, which the rule doesn't count when it's used as a JSX tag
   const open = async (): ReturnType<typeof render> => render(<Played />);
-
-  const solve = (): void => {
-    puzzle.rotate(0, `left`);
-    puzzle.rotate(1, `left`);
-  };
-
-  const won = async (): Promise<void> => {
-    await expect.poll(() => puzzle.win).toBe(true);
-  };
 
   /** What another tab saying that it's further along looks like */
   const otherTabSaves = (saved: string): void => {

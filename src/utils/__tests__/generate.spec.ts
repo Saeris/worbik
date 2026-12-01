@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vite-plus/test";
 import { default as wordlist } from "../../words.json";
 import { generate } from "../generate";
 import { range } from "../range";
@@ -14,25 +15,26 @@ describe(`words`, () => {
   });
 });
 
+const mockExpected = (width: number, height: number) =>
+  expect.objectContaining({
+    current: expect.objectContaining({
+      height,
+      matrix: expect.arrayContaining<string[]>([]),
+      size: width * height,
+      width
+    }),
+    hints: expect.arrayContaining<string[]>([]),
+    history: expect.arrayContaining<string>([]),
+    initial: expect.objectContaining({
+      height,
+      matrix: expect.arrayContaining<string[]>([]),
+      size: width * height,
+      width
+    })
+  });
+
 describe(`generate`, () => {
   it(`generates puzzles of various sizes`, () => {
-    const mockExpected = (width: number, height: number) =>
-      expect.objectContaining({
-        current: expect.objectContaining({
-          height,
-          matrix: expect.arrayContaining<string[]>([]),
-          size: width * height,
-          width
-        }),
-        hints: expect.arrayContaining<string[]>([]),
-        history: expect.arrayContaining<string>([]),
-        initial: expect.objectContaining({
-          height,
-          matrix: expect.arrayContaining<string[]>([]),
-          size: width * height,
-          width
-        })
-      });
     const cases = range(4, 5).flatMap((width, _, vals) =>
       vals.map((height) => [
         // @ts-expect-error

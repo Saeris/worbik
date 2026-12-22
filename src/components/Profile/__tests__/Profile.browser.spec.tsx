@@ -231,7 +231,6 @@ describe(`profile`, () => {
 
     for (let month = 0; month < 11; month += 1) {
       // Each step depends on the one before
-      // oxlint-disable-next-line no-await-in-loop
       await press(`Earlier month`);
     }
 

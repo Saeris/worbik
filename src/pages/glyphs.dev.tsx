@@ -97,7 +97,6 @@ const build = async (): Promise<string> => {
   for (const [name, { size, weight, chars }] of Object.entries(FONTS)) {
     const font = `${weight} ${size}px ${FAMILY}`;
     // Fonts are only fetched once something is set in them, which nothing on this page is
-    // oxlint-disable-next-line no-await-in-loop -- each font has to have loaded before it's drawn with
     await document.fonts.load(font, chars);
     canvas.width = size * 2;
     canvas.height = size * 2;

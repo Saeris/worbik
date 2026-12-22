@@ -154,7 +154,7 @@ describe(`getDiscordEmbed`, () => {
   it(`takes its color from the puzzle's stamp`, () => {
     // Everyone who shares a puzzle gets the same color, and another puzzle gets another
     expect(component.accent_color).toBeGreaterThan(0);
-    expect(component.accent_color).toBeLessThanOrEqual(0xff_ff_ff);
+    expect(component.accent_color).toBeLessThanOrEqual(0xffffff);
     expect(getDiscordEmbed(input).component.accent_color).toBe(
       component.accent_color
     );

@@ -138,7 +138,6 @@ export const usePuzzle = (
 
         try {
           // Each call has to settle before the next starts, so that their results are applied in order
-          // oxlint-disable-next-line no-await-in-loop
           const { hints, from } = await fetch(`/api/check`, {
             query: {
               puzzle: puzzleID,

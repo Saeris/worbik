@@ -28,7 +28,7 @@ const reverse = (code: number, length: number): number => {
  * out, and sending it along.
  */
 const LITERAL_CODES = Uint16Array.from({ length: 256 }, (_, byte) =>
-  byte < 144 ? reverse(0x30 + byte, 8) : reverse(0x1_90 + byte - 144, 9)
+  byte < 144 ? reverse(0x30 + byte, 8) : reverse(0x190 + byte - 144, 9)
 );
 
 /** The longest run that a single note can stand for */
